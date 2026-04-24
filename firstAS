@@ -1,0 +1,17 @@
+
+
+const fs = require('fs');
+
+// reads the file in the background.
+// pass it 'utf8' so it automatically converts the Buffer to a String for us.
+// When it finishes, it runs the "callback function" provided as the third argument.
+fs.readFile(process.argv[2], 'utf8', function callback(error, fileData) {
+
+    if (error) {
+        return console.error(error);
+    }
+    
+    
+    const newlines = fileData.split('\n').length - 1;
+    console.log(newlines);
+});

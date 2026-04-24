@@ -1,0 +1,17 @@
+
+const myModule = require('./modular');
+
+const folder = process.argv[2];
+const ext = process.argv[3];
+
+// run our imported function, passing in the arguments and defining what the callback should do when the module finishes its work.
+myModule(folder, ext, function(error, filteredList) {
+    if (error) {
+        return console.error('There was an error:', error);
+    }
+
+    // Loop through the data returned by the module and print each file.
+    filteredList.forEach(function(file) {
+        console.log(file);
+    });
+});

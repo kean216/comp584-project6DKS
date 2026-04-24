@@ -1,0 +1,22 @@
+const fs = require('fs');
+const path = require('path');
+
+// module.exports allows us to share this specific function with other files.
+
+module.exports = function(dirName, extStr, callback) {
+    
+    fs.readdir(dirName, function(error, list) {
+        
+        if (error) {
+            return callback(error);
+        }
+
+        //  use the array .filter() method to keep only the files that match our extension.
+        const filteredList = list.filter(function(file) {
+            return path.extname(file) === '.' + extStr;
+        });
+
+        //  pass 'null' for the error and the filtered list back to the callback.
+        callback(null, filteredList);
+    });
+};

@@ -1,0 +1,23 @@
+const fs = require('fs');
+const path = require('path'); 
+
+const folderPath = process.argv[2];
+
+const extensionToFind = '.' + process.argv[3];
+
+// readdir reads the contents of a folder asynchronously. 
+// It returns an array of filenames inside the callback function.
+fs.readdir(folderPath, function callback(error, list) {
+    if (error) {
+        return console.error(error);
+    }
+
+    // Loop through every file in the folder
+    for (let i = 0; i < list.length; i++) {
+        // path.extname() gets the extension of a file 
+        // If the file's extension matches the one we are looking for, print it.
+        if (path.extname(list[i]) === extensionToFind) {
+            console.log(list[i]);
+        }
+    }
+});
